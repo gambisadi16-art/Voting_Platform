@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        University Student Union Elections
+    </title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* PART 2 CSS GOES HERE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #08111f;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* BACKGROUND BLOBS */
+
+        .bg1,
+        .bg2,
+        .bg3 {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+        }
+
+        .bg1 {
+            width: 400px;
+            height: 400px;
+            background: #0066ff;
+            top: -100px;
+            left: -100px;
+            opacity: .25;
+        }
+
+        .bg2 {
+            width: 400px;
+            height: 400px;
+            background: #7b2ff7;
+            right: -100px;
+            top: 200px;
+            opacity: .25;
+        }
+
+        .bg3 {
+            width: 450px;
+            height: 450px;
+            background: #00d4ff;
+            bottom: -100px;
+            left: 30%;
+            opacity: .18;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background: rgba(255, 255, 255, .05);
+            backdrop-filter: blur(20px);
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, .08);
+
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #00d4ff;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 120px 8% 80px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .badge {
+
+            display: inline-block;
+
+            padding: 10px 18px;
+
+            background:
+                rgba(255, 255, 255, .08);
+
+            border:
+                1px solid rgba(255, 255, 255, .12);
+
+            border-radius: 999px;
+
+            margin-bottom: 30px;
+
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+
+            font-size: 72px;
+            line-height: 1.1;
+
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+
+            background:
+                linear-gradient(90deg,
+                    #00d4ff,
+                    #7b2ff7);
+
+            background-clip: text;
+            -webkit-background-clip: text;
+
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+
+        }
+
+        .hero p {
+
+            font-size: 20px;
+
+            max-width: 700px;
+
+            margin: auto;
+            margin-bottom: 40px;
+
+            color: #c5d1e0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+
+            padding: 16px 32px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            font-size: 16px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: .3s;
+        }
+
+        .primary-btn {
+
+            background:
+                linear-gradient(90deg,
+                    #00d4ff,
+                    #7b2ff7);
+
+            color: white;
+        }
+
+        .secondary-btn {
+
+            background:
+                rgba(255, 255, 255, .08);
+
+            border:
+                1px solid rgba(255, 255, 255, .15);
+
+            color: white;
+        }
+
+        .primary-btn:hover,
+        .secondary-btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .countdown {
+
+            padding: 25px;
+
+            max-width: 320px;
+
+            margin: auto;
+
+            background:
+                rgba(255, 255, 255, .05);
+
+            border:
+                1px solid rgba(255, 255, 255, .1);
+
+            border-radius: 20px;
+
+            backdrop-filter: blur(15px);
+        }
+
+        #timer {
+
+            margin-top: 10px;
+
+            font-size: 26px;
+            font-weight: 700;
+
+            color: #00d4ff;
+        }
+
+        /* SECTION TITLES */
+
+        .section-title {
+
+            font-size: 42px;
+
+            text-align: center;
+
+            margin-bottom: 50px;
+        }
+
+        /* ANNOUNCEMENTS */
+
+        .announcements {
+            padding: 100px 8%;
+        }
+
+        .announcement-admin {
+
+            max-width: 900px;
+            margin: auto;
+
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+
+            margin-bottom: 50px;
+        }
+
+        .announcement-admin input,
+        .announcement-admin textarea {
+
+            padding: 18px;
+
+            background:
+                rgba(255, 255, 255, .05);
+
+            border:
+                1px solid rgba(255, 255, 255, .1);
+
+            border-radius: 15px;
+
+            color: white;
+
+            font-size: 15px;
+        }
+
+        .announcement-admin textarea {
+
+            height: 150px;
+            resize: none;
+        }
+
+        .announcement-admin button {
+
+            padding: 18px;
+
+            border: none;
+
+            border-radius: 15px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            background:
+                linear-gradient(90deg,
+                    #00d4ff,
+                    #7b2ff7);
+
+            color: white;
+        }
+
+        #announcementFeed {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .announcement-card {
+
+            padding: 25px;
+
+            margin-bottom: 20px;
+
+            background:
+                rgba(255, 255, 255, .05);
+
+            border:
+                1px solid rgba(255, 255, 255, .08);
+
+            border-radius: 20px;
+
+            backdrop-filter: blur(20px);
+        }
+
+        .announcement-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .announcement-date {
+
+            margin-top: 12px;
+
+            font-size: 13px;
+
+            color: #9aa7b8;
+        }
+
+        .delete-btn {
+
+            margin-top: 15px;
+
+            padding: 10px 18px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            background: #ff4d4d;
+
+            color: white;
+        }
+
+        /* STATS */
+
+        .stats {
+
+            padding: 60px 8%;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+
+            gap: 25px;
+        }
+
+        .stat-card {
+
+            padding: 35px;
+
+            text-align: center;
+
+            background:
+                rgba(255, 255, 255, .05);
+
+            border:
+                1px solid rgba(255, 255, 255, .08);
+
+            border-radius: 20px;
+
+            backdrop-filter: blur(20px);
+        }
+
+        .stat-card h3 {
+
+            font-size: 42px;
+
+            margin-bottom: 10px;
+
+            color: #00d4ff;
+        }
+
+        /* MOBILE */
+
+        @media(max-width:768px) {
+
+            nav {
+                padding: 18px 5%;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .primary-btn,
+            .secondary-btn {
+                width: 100%;
+            }
+
+        }
+
+        /* ========================= */
+        /* CANDIDATES */
+        /* ========================= */
+
+        .candidates {
+            padding: 100px 8%;
+        }
+
+        .candidate-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(280px, 1fr));
+
+            gap: 30px;
+        }
+
+        .candidate-card {
+
+            background:
+                rgba(255, 255, 255, .05);
+
+            border:
+                1px solid rgba(255, 255, 255, .08);
+
+            border-radius: 24px;
+
+            overflow: hidden;
+
+            backdrop-filter: blur(20px);
+
+            transition: .4s;
+        }
+
+        .candidate-card:hover {
+
+            transform:
+                translateY(-10px);
+
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, .25);
+
+        }
+
+        .candidate-card img {
+
+            width: 100%;
+            height: 320px;
+
+            object-fit: cover;
+        }
+
+        .candidate-content {
+            padding: 25px;
+        }
+
+        .party-tag {
+
+            display: inline-block;
+
+            padding: 8px 14px;
+
+            border-radius: 999px;
+
+            background:
+                rgba(0, 212, 255, .15);
+
+            color: #00d4ff;
+
+            font-size: 12px;
+
+            margin-bottom: 15px;
+        }
+
+        .candidate-content h3 {
+
+            font-size: 26px;
+
+            margin-bottom: 15px;
+        }
+
+        .candidate-content p {
+
+            color: #c7d1de;
+
+            margin-bottom: 20px;
+
+            line-height: 1.7;
+        }
+
+        .candidate-content button {
+
+            width: 100%;
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            cursor: pointer;
+
+            font-weight: 600;
+
+            background:
+                linear-gradient(90deg,
+                    #00d4ff,
+                    #7b2ff7);
+
+            color: white;
+        }
+
+        /* ========================= */
+        /* COMPARISON */
+        /* ========================= */
+
+        .comparison {
+            padding: 100px 8%;
+        }
+
+        .comparison-table {
+
+            overflow-x: auto;
+
+            background:
+                rgba(255, 255, 255, .05);
+
+            border-radius: 20px;
+
+            padding: 20px;
+        }
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+
+            padding: 18px;
+
+            text-align: center;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, .08);
+        }
+
+        th {
+            color: #00d4ff;
+        }
+
+        /* ========================= */
+        /* MODAL */
+        /* ========================= */
+
+        .modal {
+
+            display: none;
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background:
+                rgba(0, 0, 0, .75);
+
+            z-index: 9999;
+
+            padding: 40px;
+        }
+
+        .modal-content {
+
+            max-width: 800px;
+
+            margin: auto;
+
+            margin-top: 50px;
+
+            background: #101d31;
+
+            padding: 40px;
+
+            border-radius: 25px;
+
+            position: relative;
+        }
+
+        .close-btn {
+
+            position: absolute;
+
+            top: 15px;
+            right: 25px;
+
+            font-size: 35px;
+
+            cursor: pointer;
+        }
+
+        #modalBody h2 {
+
+            margin-bottom: 20px;
+
+            color: #00d4ff;
+        }
+
+        #modalBody ul {
+
+            padding-left: 20px;
+
+            line-height: 2;
+        }
+
+        /* ========================= */
+        /* VOTING */
+        /* ========================= */
+
+        .voting {
+            padding: 100px 8%;
+        }
+
+        .vote-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+
+            gap: 20px;
+        }
+
+        .vote-grid button {
+
+            padding: 22px;
+
+            border: none;
+
+            border-radius: 15px;
+
+            cursor: pointer;
+
+            font-weight: 600;
+
+            font-size: 16px;
+
+            background:
+                linear-gradient(90deg,
+                    #00d4ff,
+                    #7b2ff7);
+
+            color: white;
+
+            transition: .3s;
+        }
+
+        .vote-grid button:hover {
+
+            transform: translateY(-5px);
+        }
+
+        .vote-status {
+
+            margin-top: 30px;
+
+            padding: 25px;
+
+            text-align: center;
+
+            border-radius: 15px;
+
+            background:
+                rgba(255, 255, 255, .05);
+
+            font-size: 18px;
+        }
+
+        /* ========================= */
+        /* RESULTS */
+        /* ========================= */
+
+        .results {
+            padding: 100px 8%;
+        }
+
+        .results-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+
+            gap: 25px;
+        }
+
+        .result-card {
+
+            padding: 40px;
+
+            text-align: center;
+
+            background:
+                rgba(255, 255, 255, .05);
+
+            border-radius: 20px;
+
+            border:
+                1px solid rgba(255, 255, 255, .08);
+        }
+
+        .result-card h3 {
+
+            margin-bottom: 15px;
+        }
+
+        .result-card p {
+
+            font-size: 42px;
+
+            font-weight: 700;
+
+            color: #00d4ff;
+        }
+
+        /* ========================= */
+        /* TIMELINE */
+        /* ========================= */
+
+        .timeline {
+            padding: 100px 8%;
+        }
+
+        .timeline-item {
+
+            padding: 25px;
+
+            margin-bottom: 20px;
+
+            background:
+                rgba(255, 255, 255, .05);
+
+            border-left:
+                5px solid #00d4ff;
+
+            border-radius: 15px;
+        }
+
+        .timeline-item h3 {
+            margin-bottom: 10px;
+        }
+
+        /* ========================= */
+        /* FAQ */
+        /* ========================= */
+
+        .faq {
+            padding: 100px 8%;
+        }
+
+        .faq-card {
+
+            padding: 25px;
+
+            margin-bottom: 20px;
+
+            background:
+                rgba(255, 255, 255, .05);
+
+            border-radius: 15px;
+        }
+
+        .faq-card h3 {
+
+            margin-bottom: 12px;
+
+            color: #00d4ff;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="bg1"></div>
+    <div class="bg2"></div>
+    <div class="bg3"></div>
+
+    <nav>
+
+        <div class="logo">
+
+            🎓 Student Union
+
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="#home">Home</a>
+            </li>
+
+            <li>
+                <a href="#announcements">
+                    Announcements
+                </a>
+            </li>
+
+            <li>
+                <a href="#candidates">
+                    Candidates
+                </a>
+            </li>
+
+            <li>
+                <a href="#vote">
+                    Vote
+                </a>
+            </li>
+
+            <li>
+                <a href="#results">
+                    Results
+                </a>
+            </li>
+
+        </ul>
+        <button onclick="logout()">
+            Logout
+        </button>
+    </nav>
+
+    <!-- HERO -->
+
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <div class="badge">
+
+                UNIVERSITY ELECTIONS 2026
+
+            </div>
+
+            <h1>
+
+                Shape The Future Of
+                <span>
+                    Student Leadership
+                </span>
+
+            </h1>
+
+            <p>
+
+                Cast your vote for the next Student Union President and help decide the future direction of the
+                university.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="primary-btn">
+
+                    Vote Now
+
+                </button>
+
+                <button class="secondary-btn">
+
+                    Learn More
+
+                </button>
+
+            </div>
+
+            <div class="countdown">
+
+                Voting Ends In
+
+                <div id="timer">
+
+                    03 Days 12 Hours
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+
+    <section id="announcements" class="announcements">
+
+        <h2 class="section-title">
+
+            📢 Election Announcements
+
+        </h2>
+
+        <div class="announcement-admin">
+
+            <input type="text" id="announcementTitle" placeholder="Announcement Title">
+
+            <textarea id="announcementMessage" placeholder="Write announcement...">
+</textarea>
+
+            <button onclick="postAnnouncement()">
+
+                Publish Announcement
+
+            </button>
+
+        </div>
+
+        <div id="announcementFeed">
+
+        </div>
+
+    </section>
+
+    <!-- STATS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+
+            <h3>18,250</h3>
+
+            <p>
+                Registered Students
+            </p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>12,420</h3>
+
+            <p>
+                Votes Cast
+            </p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>68%</h3>
+
+            <p>
+                Participation Rate
+            </p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h3>4</h3>
+
+            <p>
+                Political Parties
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- PART 3 GOES HERE -->
+    <!-- CANDIDATES -->
+
+    <section id="candidates" class="candidates">
+
+        <h2 class="section-title">
+
+            Meet The Candidates
+
+        </h2>
+
+        <div class="candidate-grid">
+
+            <!-- Candidate 1 -->
+
+            <div class="candidate-card">
+
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b2933" alt="Candidate">
+
+                <div class="candidate-content">
+
+                    <div class="party-tag">
+
+                        Education First Party
+
+                    </div>
+
+                    <h3>
+                        Sarah James
+                    </h3>
+
+                    <p>
+
+                        Former Faculty Representative focused on academic excellence and student welfare.
+
+                    </p>
+
+                    <button onclick="openModal('sarah')">
+
+                        View Manifesto
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Candidate 2 -->
+
+            <div class="candidate-card">
+
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e" alt="Candidate">
+
+                <div class="candidate-content">
+
+                    <div class="party-tag">
+
+                        Student Voice Party
+
+                    </div>
+
+                    <h3>
+                        Michael Lee
+                    </h3>
+
+                    <p>
+
+                        Advocating for stronger student representation and transparent governance.
+
+                    </p>
+
+                    <button onclick="openModal('michael')">
+
+                        View Manifesto
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Candidate 3 -->
+
+            <div class="candidate-card">
+
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80" alt="Candidate">
+
+                <div class="candidate-content">
+
+                    <div class="party-tag">
+
+                        Future Leaders Party
+
+                    </div>
+
+                    <h3>
+                        Emma Johnson
+                    </h3>
+
+                    <p>
+
+                        Focused on innovation, entrepreneurship, and modern campus infrastructure.
+
+                    </p>
+
+                    <button onclick="openModal('emma')">
+
+                        View Manifesto
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Candidate 4 -->
+
+            <div class="candidate-card">
+
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d" alt="Candidate">
+
+                <div class="candidate-content">
+
+                    <div class="party-tag">
+
+                        Unity Movement
+
+                    </div>
+
+                    <h3>
+                        David Wilson
+                    </h3>
+
+                    <p>
+
+                        Promoting inclusivity, diversity, and stronger campus communities.
+
+                    </p>
+
+                    <button onclick="openModal('david')">
+
+                        View Manifesto
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- COMPARISON -->
+
+    <section class="comparison">
+
+        <h2 class="section-title">
+
+            Candidate Comparison
+
+        </h2>
+
+        <div class="comparison-table">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Priority</th>
+                        <th>Sarah</th>
+                        <th>Michael</th>
+                        <th>Emma</th>
+                        <th>David</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>Academic Reform</td>
+
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>-</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Student Welfare</td>
+
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>-</td>
+                        <td>✓</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Campus Technology</td>
+
+                        <td>-</td>
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>-</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Diversity Programs</td>
+
+                        <td>-</td>
+                        <td>-</td>
+                        <td>✓</td>
+                        <td>✓</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Leadership Training</td>
+
+                        <td>✓</td>
+                        <td>-</td>
+                        <td>✓</td>
+                        <td>✓</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- MANIFESTO MODALS -->
+
+    <div id="modal" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close-btn" onclick="closeModal()">
+
+                &times;
+
+            </span>
+
+            <div id="modalBody">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- VOTING SECTION -->
+
+    <section id="vote" class="voting">
+
+        <h2 class="section-title">
+
+            Cast Your Vote
+
+        </h2>
+
+        <div class="vote-grid">
+
+            <button onclick="vote('Sarah James')">
+
+                Vote Sarah James
+
+            </button>
+
+            <button onclick="vote('Michael Lee')">
+
+                Vote Michael Lee
+
+            </button>
+
+            <button onclick="vote('Emma Johnson')">
+
+                Vote Emma Johnson
+
+            </button>
+
+            <button onclick="vote('David Wilson')">
+
+                Vote David Wilson
+
+            </button>
+
+        </div>
+
+        <div id="voteStatus" class="vote-status">
+
+            You have not voted yet.
+
+        </div>
+
+    </section>
+
+    <!-- RESULTS -->
+
+    <section id="results" class="results">
+
+        <h2 class="section-title">
+
+            Live Results
+
+        </h2>
+
+        <div class="results-grid">
+
+            <div class="result-card">
+
+                <h3>Sarah James</h3>
+
+                <p id="sarahVotes">0</p>
+
+            </div>
+
+            <div class="result-card">
+
+                <h3>Michael Lee</h3>
+
+                <p id="michaelVotes">0</p>
+
+            </div>
+
+            <div class="result-card">
+
+                <h3>Emma Johnson</h3>
+
+                <p id="emmaVotes">0</p>
+
+            </div>
+
+            <div class="result-card">
+
+                <h3>David Wilson</h3>
+
+                <p id="davidVotes">0</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TIMELINE -->
+
+    <section class="timeline">
+
+        <h2 class="section-title">
+
+            Election Timeline
+
+        </h2>
+
+        <div class="timeline-item">
+
+            <h3>Candidate Registration</h3>
+            <p>January 15</p>
+
+        </div>
+
+        <div class="timeline-item">
+
+            <h3>Campaign Period</h3>
+            <p>February 1 - February 28</p>
+
+        </div>
+
+        <div class="timeline-item">
+
+            <h3>Voting Day</h3>
+            <p>March 10</p>
+
+        </div>
+
+        <div class="timeline-item">
+
+            <h3>Results Announcement</h3>
+            <p>March 11</p>
+
+        </div>
+
+    </section>
+
+    <!-- FAQ -->
+
+    <section class="faq">
+
+        <h2 class="section-title">
+
+            Frequently Asked Questions
+
+        </h2>
+
+        <div class="faq-card">
+
+            <h3>
+                Who can vote?
+            </h3>
+
+            <p>
+                All registered university students.
+            </p>
+
+        </div>
+
+        <div class="faq-card">
+
+            <h3>
+                Can I vote twice?
+            </h3>
+
+            <p>
+                No. The platform only allows one vote per browser.
+            </p>
+
+        </div>
+
+        <div class="faq-card">
+
+            <h3>
+                When will results be announced?
+            </h3>
+
+            <p>
+                Immediately after voting closes.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- PART 4 JAVASCRIPT GOES HERE -->
+    <script>
+        if (
+            !localStorage.getItem(
+                "isLoggedIn"
+            )
+        ) {
+
+            window.location.href =
+                "login.html";
+
+        }
+
+        const manifestos = {
+
+            sarah: `
+<h2>Sarah James</h2>
+
+<p>
+Education First Party
+</p>
+
+<ul>
+<li>Increase library funding</li>
+<li>24/7 study centres</li>
+<li>Academic mentorship programs</li>
+<li>Improved student welfare services</li>
+</ul>
+`,
+
+            michael: `
+<h2>Michael Lee</h2>
+
+<p>
+Student Voice Party
+</p>
+
+<ul>
+<li>Transparent student government</li>
+<li>Monthly student forums</li>
+<li>More student representation</li>
+<li>Better communication channels</li>
+</ul>
+`,
+
+            emma: `
+<h2>Emma Johnson</h2>
+
+<p>
+Future Leaders Party
+</p>
+
+<ul>
+<li>Innovation hub creation</li>
+<li>Startup incubation support</li>
+<li>Campus digital transformation</li>
+<li>Entrepreneurship programs</li>
+</ul>
+`,
+
+            david: `
+<h2>David Wilson</h2>
+
+<p>
+Unity Movement
+</p>
+
+<ul>
+<li>Diversity initiatives</li>
+<li>Inclusive campus events</li>
+<li>Student wellbeing campaigns</li>
+<li>Expanded club funding</li>
+</ul>
+`
+
+        };
+
+        function openModal(name) {
+
+            document
+                .getElementById("modal")
+                .style.display = "block";
+
+            document
+                .getElementById("modalBody")
+                .innerHTML =
+                manifestos[name];
+
+        }
+
+        function closeModal() {
+
+            document
+                .getElementById("modal")
+                .style.display = "none";
+
+        }
+
+        /* ========================= */
+        /* VOTING */
+        /* ========================= */
+
+        let votes = {
+
+            "Sarah James": 0,
+            "Michael Lee": 0,
+            "Emma Johnson": 0,
+            "David Wilson": 0
+
+        };
+
+        function vote(candidate) {
+
+            if (
+                localStorage.getItem("hasVoted")
+            ) {
+
+                document
+                    .getElementById("voteStatus")
+                    .innerHTML =
+
+                    "❌ You have already voted.";
+
+                return;
+
+            }
+
+            votes[candidate]++;
+
+            localStorage.setItem(
+                "hasVoted",
+                "true"
+            );
+
+            document
+                .getElementById("voteStatus")
+                .innerHTML =
+
+                "✅ Vote recorded for " +
+                candidate;
+
+            updateResults();
+
+        }
+
+        function updateResults() {
+
+            document
+                .getElementById("sarahVotes")
+                .innerText =
+                votes["Sarah James"];
+
+            document
+                .getElementById("michaelVotes")
+                .innerText =
+                votes["Michael Lee"];
+
+            document
+                .getElementById("emmaVotes")
+                .innerText =
+                votes["Emma Johnson"];
+
+            document
+                .getElementById("davidVotes")
+                .innerText =
+                votes["David Wilson"];
+
+        }
+
+        updateResults();
+
+        /* ========================= */
+        /* ANNOUNCEMENTS */
+        /* ========================= */
+
+        loadAnnouncements();
+
+        function postAnnouncement() {
+
+            const title =
+                document
+                    .getElementById(
+                        "announcementTitle"
+                    )
+                    .value
+                    .trim();
+
+            const message =
+                document
+                    .getElementById(
+                        "announcementMessage"
+                    )
+                    .value
+                    .trim();
+
+            if (
+                !title ||
+                !message
+            ) {
+
+                alert(
+                    "Fill all fields"
+                );
+
+                return;
+
+            }
+
+            const announcements =
+                JSON.parse(
+                    localStorage.getItem(
+                        "announcements"
+                    )
+                ) || [];
+
+            announcements.unshift({
+
+                id: Date.now(),
+
+                title: title,
+
+                message: message,
+
+                date: new Date()
+                    .toLocaleString()
+
+            });
+
+            localStorage.setItem(
+
+                "announcements",
+
+                JSON.stringify(
+                    announcements
+                )
+
+            );
+
+            document
+                .getElementById(
+                    "announcementTitle"
+                )
+                .value = "";
+
+            document
+                .getElementById(
+                    "announcementMessage"
+                )
+                .value = "";
+
+            loadAnnouncements();
+
+        }
+
+        function deleteAnnouncement(id) {
+
+            let announcements =
+                JSON.parse(
+                    localStorage.getItem(
+                        "announcements"
+                    )
+                ) || [];
+
+            announcements =
+                announcements.filter(
+                    a => a.id !== id
+                );
+
+            localStorage.setItem(
+
+                "announcements",
+
+                JSON.stringify(
+                    announcements
+                )
+
+            );
+
+            loadAnnouncements();
+
+        }
+
+        function loadAnnouncements() {
+
+            const feed =
+                document
+                    .getElementById(
+                        "announcementFeed"
+                    );
+
+            const announcements =
+                JSON.parse(
+                    localStorage.getItem(
+                        "announcements"
+                    )
+                ) || [];
+
+            feed.innerHTML = "";
+
+            if (
+                announcements.length === 0
+            ) {
+
+                feed.innerHTML = `
+
+<div class="announcement-card">
+
+<h3>
+No Announcements Yet
+</h3>
+
+<p>
+Election updates will appear here.
+</p>
+
+</div>
+
+`;
+
+                return;
+
+            }
+
+            announcements.forEach(item => {
+
+                feed.innerHTML += `
+
+<div class="announcement-card">
+
+<h3>
+📢 ${item.title}
+</h3>
+
+<p>
+${item.message}
+</p>
+
+<div class="announcement-date">
+${item.date}
+</div>
+
+<button
+class="delete-btn"
+onclick="deleteAnnouncement(${item.id})">
+
+Delete
+
+</button>
+
+</div>
+
+`;
+
+            });
+
+        }
+
+        /* ========================= */
+        /* COUNTDOWN */
+        /* ========================= */
+
+        const timer =
+            document.getElementById(
+                "timer"
+            );
+
+        let days = 3;
+        let hours = 12;
+
+        setInterval(() => {
+
+            hours--;
+
+            if (hours < 0) {
+
+                hours = 23;
+                days--;
+
+            }
+
+            if (days < 0) {
+
+                days = 0;
+                hours = 0;
+
+            }
+
+            timer.innerHTML =
+
+                days +
+                " Days " +
+                hours +
+                " Hours";
+
+        }, 3600000);
+        function logout() {
+
+            localStorage.removeItem(
+                "isLoggedIn"
+            );
+
+            localStorage.removeItem(
+                "studentId"
+            );
+
+            window.location.href =
+                "login.html";
+
+        }
+    </script>
+</body>
+
+</html>
